@@ -186,7 +186,15 @@ class Gnomie(commands.Cog):
                 )
                 return
 
-            await self.send_long_message(message.channel, reply)
+            mentioned_users = [
+                user for user in message.mentions
+                if user.id != bot_user.id
+            ]
+            await self.send_long_message(
+                message.channel,
+                reply,
+                mentioned_users
+            )
 
     # ------------------------------------------------
     # Ollama
@@ -272,8 +280,26 @@ class Gnomie(commands.Cog):
     async def send_long_message(
         self,
         channel,
-        text
+        text,
+        mentioned_users
     ):
+        mentioned_user_ids = {str(user.id) for user in mentioned_users}
+        text = re.sub(
+            r"(?<![\w<])@(\d{15,20})(?!\d)",
+            lambda match: (
+                f"<@{match.group(1)}>"
+                if match.group(1) in mentioned_user_ids
+                else match.group(0)
+            ),
+            text
+        )
+        allowed_mentions = discord.AllowedMentions(
+            users=mentioned_users,
+            roles=False,
+            everyone=False,
+            replied_user=False
+        )
+
         while text:
             chunk = text[:MAX_DISCORD_MESSAGE_LENGTH]
             if len(text) > MAX_DISCORD_MESSAGE_LENGTH:
@@ -283,6 +309,6 @@ class Gnomie(commands.Cog):
 
             await channel.send(
                 chunk,
-                allowed_mentions=discord.AllowedMentions.none()
+                allowed_mentions=allowed_mentions
             )
             text = text[len(chunk):].lstrip()
