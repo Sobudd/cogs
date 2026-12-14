@@ -203,7 +203,7 @@ class Gnomie(commands.Cog):
 
         async with lock:
             guild_config = self.config.guild(guild)
-            member_config = self.config.member(guild, user)
+            member_config = self.config.member(user)
             system_prompt = await guild_config.system_prompt()
             history = await member_config.history()
 
