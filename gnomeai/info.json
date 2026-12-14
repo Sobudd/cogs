@@ -1,0 +1,20 @@
+{
+    "author": [
+        "Oscar"
+    ],
+    "description": "Mention-based Ollama assistant for Red.",
+    "end_user_data_statement": "Stores guild configuration and per-member conversation history. Legacy per-user histories from earlier versions are no longer used and can be removed with the owner-only gnomie clearmemory command.",
+    "install_msg": "Thanks for installing Gnomie.",
+    "min_bot_version": "3.5.0",
+    "name": "Gnomie",
+    "requirements": [
+        "aiohttp"
+    ],
+    "short": "Ollama-powered Discord assistant",
+    "tags": [
+        "ai",
+        "ollama",
+        "assistant"
+    ],
+    "type": "COG"
+}
